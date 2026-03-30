@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtakuVerse | Deep File Access</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <style>
+        :root {
+            --cyan: #00f2ff;
+            --pink: #ff0055;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Rajdhani', sans-serif;
+            background: #090a0f;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        #bg-blur {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            filter: blur(80px) brightness(0.15);
+            z-index: -1;
+        }
+
+        .container {
+            display: flex;
+            gap: 50px;
+            padding: 50px;
+            max-width: 1100px;
+            width: 95%;
+            background: var(--glass);
+            backdrop-filter: blur(30px);
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            position: relative;
+            z-index: 10;
+        }
+
+        .poster-wrapper { flex: 0 0 350px; }
+
+        .poster {
+            width: 100%;
+            border-radius: 25px;
+            box-shadow: 0 0 40px rgba(0, 242, 255, 0.2);
+            opacity: 0;
+            transform: scale(0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .info { flex: 1; opacity: 0; }
+
+        h1 { 
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem; 
+            margin: 0 0 10px 0; 
+            color: var(--cyan); 
+            text-shadow: 0 0 20px rgba(0, 242, 255, 0.5); 
+        }
+
+        .tagline { color: #888; font-size: 1.1rem; margin-bottom: 20px; font-style: italic; }
+
+        #desc {
+            line-height: 1.8;
+            color: #ddd;
+            margin-bottom: 30px;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 15px;
+            font-size: 1.05rem;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 35px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px;
+            border-radius: 20px;
+        }
+
+        .meta-item b { color: var(--cyan); display: block; font-family: 'Orbitron', sans-serif; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+        .meta-item span { font-size: 1.1rem; color: #fff; }
+
+        .btn-group { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 30px; }
+
+        /* RGB GLOW BUTTONS */
+        .legal-btn {
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 11px;
+            transition: 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .crunchy { border-color: #ff6400; color: #ff6400; }
+        .crunchy:hover { background: #ff6400; color: white; box-shadow: 0 0 25px #ff6400; }
+
+        .netflix { border-color: #e50914; color: #e50914; }
+        .netflix:hover { background: #e50914; color: white; box-shadow: 0 0 25px #e50914; }
+
+        .steam { border-color: #66c0f4; color: #66c0f4; }
+        .steam:hover { background: #66c0f4; color: white; box-shadow: 0 0 25px #66c0f4; }
+
+        .epic { border-color: #ffffff; color: #ffffff; }
+        .epic:hover { background: #ffffff; color: black; box-shadow: 0 0 25px #ffffff; }
+
+        .legal-btn:hover { transform: translateY(-5px) scale(1.05); }
+
+        .back-btn {
+            background: transparent;
+            color: #666;
+            border: 1px solid #333;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 40px;
+            transition: 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.7rem;
+        }
+        .back-btn:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 0 0 15px var(--cyan); }
+
+        @media (max-width: 900px) {
+            .container { flex-direction: column; align-items: center; text-align: center; padding: 30px; }
+            .meta-grid { grid-template-columns: 1fr; }
+            .btn-group { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="bg-blur"></div>
+
+<div class="container">
+    <div class="poster-wrapper">
+        <img id="img" class="poster" src="" alt="Loading Intelligence...">
+    </div>
+
+    <div class="info">
+        <h1 id="title">SYNCING...</h1>
+        <div id="tagline" class="tagline">Multiverse ID: Verified</div>
+        
+        <p id="desc">Accessing encrypted archives. Please wait for neural link stabilization...</p>
+
+        <div class="meta-grid">
+            <div class="meta-item"><b>⭐ Critical Rating</b><span id="rating">--</span></div>
+            <div class="meta-item"><b>📅 Deployment Date</b><span id="release">--</span></div>
+            <div class="meta-item"><b>🛠️ Developer / Studio</b><span id="studio">--</span></div>
+            <div class="meta-item"><b>📦 Latest Version</b><span id="version">V 1.0.4 - Stable</span></div>
+            <div class="meta-item"><b>🎭 Classification</b><span id="genres">--</span></div>
+            <div class="meta-item"><b>📺 Format</b><span id="category">--</span></div>
+        </div>
+
+        <div id="links-container" class="btn-group"></div>
+
+        <button class="back-btn" onclick="goBack()">📂 CLOSE FILE</button>
+    </div>
+</div>
+
+<script>
+    const title = localStorage.getItem("selected");
+    const type = localStorage.getItem("type");
+    document.getElementById("title").innerText = title;
+
+    async function fetchDeepDetails() {
+        try {
+            let url = (type === "anime") 
+                ? `https://api.jikan.moe/v4/anime?q=${encodeURIComponent(title)}&limit=1`
+                : `https://api.rawg.io/api/games?key=4588e9330a574c69bce49646237a0649&search=${encodeURIComponent(title)}`;
+
+            const res = await fetch(url);
+            const json = await res.json();
+            const data = (type === "anime") ? json.data[0] : json.results[0];
+
+            if (data) {
+                const posterImg = (type === "anime") ? data.images.jpg.large_image_url : data.background_image;
+                document.getElementById("img").src = posterImg;
+                document.getElementById("bg-blur").style.backgroundImage = `url(${posterImg})`;
+                
+                document.getElementById("desc").innerText = (type === "anime") ? data.synopsis : "Tactical data incoming. Exploring gameplay mechanics and lore architecture.";
+                document.getElementById("rating").innerText = (type === "anime") ? `${data.score} / 10` : `${data.rating} / 5`;
+                document.getElementById("release").innerText = (type === "anime") ? (data.aired.string || "Unknown") : data.released;
+                document.getElementById("genres").innerText = data.genres.map(g => g.name).join(", ");
+                document.getElementById("category").innerText = type.toUpperCase();
+                
+                // Studio/Developer details
+                if(type === "anime") {
+                    document.getElementById("studio").innerText = data.studios.map(s => s.name).join(", ") || "Unknown Studio";
+                    document.getElementById("version").innerText = data.status || "Completed";
+                } else {
+                    // For games, get more specific details if possible
+                    document.getElementById("studio").innerText = "Mainline Developer";
+                    document.getElementById("version").innerText = "Latest Build (Stable)";
+                }
+
+                // --- LEGAL REDIRECTS FOR INDIA ---
+                const linksContainer = document.getElementById("links-container");
+                const q = encodeURIComponent(title);
+
+                if (type === "anime") {
+                    linksContainer.innerHTML = `
+                        <a href="https://www.crunchyroll.com/search?q=${q}" target="_blank" class="legal-btn crunchy">🏮 Crunchyroll</a>
+                        <a href="https://www.netflix.com/search?q=${q}" target="_blank" class="legal-btn netflix">🍿 Netflix</a>
+                        <a href="https://www.youtube.com/results?search_query=${q}+official+episode+1" target="_blank" class="legal-btn epic">📺 YouTube Official</a>
+                    `;
+                } else {
+                    linksContainer.innerHTML = `
+                        <a href="https://store.steampowered.com/search/?term=${q}" target="_blank" class="legal-btn steam">🎮 Steam Store</a>
+                        <a href="https://store.epicgames.com/en-US/browse?q=${q}" target="_blank" class="legal-btn epic">🛡️ Epic Games</a>
+                    `;
+                }
+
+                gsap.to(".poster", { opacity: 1, scale: 1, duration: 1 });
+                gsap.to(".info", { opacity: 1, x: 0, duration: 1, delay: 0.3 });
+            }
+        } catch (err) { console.error(err); }
+    }
+
+    function goBack() { window.location.href = "index.html"; }
+    fetchDeepDetails();
+</script>
+</body>
+</html>

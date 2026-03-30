@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtakuVerse | Multiverse Commander</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+</head>
+<body>
+
+    <div id="cursor-glow"></div>
+    <div id="toast-container"></div>
+<aside id="main-sidebar" class="sidebar-left glass">
+    <div class="sidebar-header">
+        <div class="profile-group" onclick="document.getElementById('pfp-upload').click()">
+            <div class="avatar-ring"><img id="user-avatar" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Krrish"></div>
+            <div class="user-meta">
+                <h2 id="sidebar-username">COMMANDER</h2>
+                <div class="status-tag"><span class="pulse-dot"></span> NEURAL LINK ACTIVE</div>
+            </div>
+            <input type="file" id="pfp-upload" hidden onchange="handleImageUpload(this)">
+        </div>
+        <button class="rgb-close-btn" onclick="toggleSidebar('left')">✕</button>
+    </div>
+    <div class="sidebar-scroll">
+        <button class="rgb-btn-side" onclick="changeUsername()">✍️ EDIT ALIAS</button>
+        <button class="rgb-btn-side" onclick="toggleSidebar('right')">🏮 VIEW VAULT</button>
+        <div class="sidebar-footer">
+    <button class="rgb-btn-side logout" onclick="logout()">🚪 DISCONNECT</button>
+</div>
+</aside>
+
+<aside id="vault-sidebar" class="sidebar-right glass">
+    <div class="sidebar-header">
+        <h2 class="neon-text">VAULT CORE</h2>
+        <button class="rgb-close-btn" onclick="toggleSidebar('right')">✕</button>
+    </div>
+    <div class="sidebar-scroll">
+        <div class="vault-section">
+            <h4>🏮 FAV ANIME</h4>
+            <div id="fav-anime-list" class="vault-text-list"></div>
+        </div>
+        <div class="vault-section">
+            <h4>🎮 FAV GAMES</h4>
+            <div id="fav-game-list" class="vault-text-list"></div>
+        </div>
+    </div>
+</aside>
+
+    <div class="app">
+        <header class="main-header glass">
+            <div class="header-container">
+                <div class="left-nav">
+                    <div class="menu-trigger" onclick="toggleSidebar('left')">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="logo-section" onclick="location.href='index.html'">
+                        <h1 class="logo-text">OTAKU<span>VERSE</span></h1>
+                        <div class="logo-line"></div>
+                    </div>
+                </div>
+                <div class="nav-group">
+                    <button class="nav-link anime-rgb" onclick="setType('anime')">🏮 ANIME</button>
+                    <button class="nav-link game-rgb" onclick="setType('games')">🎮 GAMES</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="search-container">
+            <div class="search-bar-neon">
+                <span class="search-icon">🔍</span>
+                <input id="search" placeholder="SCANNING THE MULTIVERSE..." onkeyup="searchData()">
+                <select id="genre-filter" onchange="filterByGenre()">
+                    <option value="all">GENRES</option>
+                    <option value="1">ACTION</option>
+                    <option value="10">FANTASY</option>
+                    <option value="24">SCI-FI</option>
+                </select>
+            </div>
+        </div>
+
+        <main id="content-area">
+            <div id="content"></div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

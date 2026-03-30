@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OtakuVerse | Access Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --neon-cyan: #00f2ff;
+            --neon-pink: #ff0055;
+            --dark-bg: #090a0f;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Rajdhani', sans-serif;
+            background: radial-gradient(circle at center, #1a1a2e 0%, #090a0f 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* DYNAMIC BACKGROUND PARTICLES EFFECT */
+        body::before {
+            content: "";
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            animation: move-background 100s linear infinite;
+        }
+
+        @keyframes move-background {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50%, -50%); }
+        }
+
+        .login-box {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            width: 380px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 242, 255, 0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* LOGO IMPROVEMENT */
+        .logo-container img {
+            width: 100%;
+            max-width: 280px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.5));
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 4px;
+            margin-bottom: 30px;
+            color: var(--neon-cyan);
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        input:focus {
+            border-color: var(--neon-cyan);
+            background: rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);
+        }
+
+        /* ANIMATED RGB BUTTONS */
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        button {
+            flex: 1;
+            padding: 15px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            font-size: 14px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .signup-btn {
+            background: transparent;
+            border: 1px solid var(--neon-pink);
+            color: var(--neon-pink);
+        }
+
+        .signup-btn:hover {
+            background: var(--neon-pink);
+            color: white;
+            box-shadow: 0 0 20px var(--neon-pink);
+            transform: translateY(-3px);
+        }
+
+        .login-btn {
+            background: var(--neon-cyan);
+            color: #000;
+        }
+
+        .login-btn:hover {
+            box-shadow: 0 0 25px var(--neon-cyan);
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        #msg {
+            margin-top: 20px;
+            font-size: 14px;
+            min-height: 20px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div class="login-box">
+    <div class="logo-container">
+    <img src="otakulogo.png" alt="OtakuVerse Logo">
+</div>
+
+    <h2>Authentication</h2>
+
+    <div class="input-group">
+        <input id="email" placeholder="NEURAL ADDRESS (EMAIL)">
+    </div>
+    <div class="input-group">
+        <input id="pass" type="password" placeholder="ACCESS CODE (PASSWORD)">
+    </div>
+
+    <div class="btn-group">
+        <button class="signup-btn" onclick="signup()">Initialize</button>
+        <button class="login-btn" onclick="login()">Enter Verse</button>
+    </div>
+
+    <p id="msg"></p>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyBQN8Ja_8BpuvpOWhxI1NvXhp88eZ8ZrcA",
+        authDomain: "first-webpage-65087.firebaseapp.com"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+
+    function signup(){
+        firebase.auth().createUserWithEmailAndPassword(email.value, pass.value)
+        .then(()=> {
+            msg.style.color = "var(--neon-cyan)";
+            msg.innerText = "COMMANDER ENROLLED. LOGGING IN...";
+            setTimeout(login, 1500);
+        })
+        .catch(err=> {
+            msg.style.color = "var(--neon-pink)";
+            msg.innerText = err.message;
+        });
+    }
+
+    function login(){
+        firebase.auth().signInWithEmailAndPassword(email.value, pass.value)
+        .then(()=> window.location.href="index.html")
+        .catch(err=> {
+            msg.style.color = "var(--neon-pink)";
+            msg.innerText = err.message;
+        });
+    }
+</script>
+
+</body>
+</html>
